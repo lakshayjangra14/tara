@@ -1,0 +1,33 @@
+# ─────────────────────────────────────────────────────────────
+# TARS Dependencies
+# ─────────────────────────────────────────────────────────────
+# Install: pip install -r requirements.txt
+# ─────────────────────────────────────────────────────────────
+
+# ── Core ─────────────────────────────────────────────────────
+pyyaml>=6.0                    # Config file parsing
+httpx>=0.27                    # Async HTTP client for APIs
+
+# ── LLM (Gemini) ─────────────────────────────────────────────
+google-genai>=1.0              # Gemini API client
+
+# ── Voice ─────────────────────────────────────────────────────
+sounddevice>=0.4               # Microphone + speaker access
+numpy>=1.24                    # Audio data as arrays
+# silero-vad is loaded via torch hub, no separate install
+# faster-whisper>=1.0          # Local STT fallback (uncomment if needed)
+# piper-tts>=1.2               # Local TTS fallback (uncomment if needed)
+
+# ── Vision ────────────────────────────────────────────────────
+opencv-python-headless>=4.8    # Camera capture, image processing
+ultralytics>=8.0               # YOLOv8 object detection
+
+# ── Memory ────────────────────────────────────────────────────
+faiss-cpu>=1.7                 # Vector similarity search
+
+# ── Hardware ──────────────────────────────────────────────────
+pyserial>=3.5                  # Arduino serial communication
+
+# ── Testing ───────────────────────────────────────────────────
+pytest>=8.0
+pytest-asyncio>=0.23

@@ -1,0 +1,80 @@
+# ─────────────────────────────────────────────────────────────
+# TARS Configuration
+# ─────────────────────────────────────────────────────────────
+# All settings in one file. Environment variables override
+# secrets: use ${ENV_VAR} syntax for API keys.
+# ─────────────────────────────────────────────────────────────
+
+tars:
+
+  # ── Personality ────────────────────────────────────────────
+  # These shape how TARS talks. Adjustable at runtime via
+  # voice command: "TARS, set humor to 30"
+  personality:
+    humor_level: 75          # 0 = deadpan, 100 = comedian
+    sarcasm_level: 40        # 0 = earnest, 100 = dripping sarcasm
+    verbosity: "concise"     # minimal | concise | detailed | verbose
+    tone: "casual"           # formal | casual | military | friendly
+    name: "TARS"
+    identity: "tactical AI robot assistant"
+
+  # ── LLM Provider ──────────────────────────────────────────
+  llm:
+    provider: "gemini"
+    model: "gemini-2.0-flash"
+    temperature: 0.7
+    max_tokens: 500
+    streaming: true
+    api_key: "${GEMINI_API_KEY}"
+    # Local fallback (used when internet is down)
+    local_model: "mistral-7b"
+    local_endpoint: "http://localhost:11434/v1"
+
+  # ── Voice I/O ─────────────────────────────────────────────
+  voice:
+    stt_provider: "gemini"       # gemini | local
+    tts_provider: "google"       # google | piper
+    tts_voice: "en-US-Neural2-D"
+    vad_threshold: 0.5           # Silero VAD confidence threshold
+    silence_duration_ms: 800     # How long silence = end of speech
+    local_whisper_model: "small" # For local STT fallback
+    sample_rate: 16000
+    channels: 1
+
+  # ── Vision ─────────────────────────────────────────────────
+  vision:
+    enabled: true
+    camera_index: 0              # 0 = default camera
+    detection_fps: 10            # YOLO runs at this FPS
+    yolo_model: "yolov8n"        # nano model, fast on CPU
+    face_detection: true
+    face_recognition: false      # Requires known faces DB
+
+  # ── Memory ─────────────────────────────────────────────────
+  memory:
+    short_term_max_turns: 20     # Conversation history window
+    long_term_persist_path: "./data/memory.faiss"
+    embedding_model: "text-embedding-004"
+    embedding_dim: 768
+
+  # ── Hardware ───────────────────────────────────────────────
+  hardware:
+    enabled: false               # Set true when Pi + Arduino connected
+    interface: "simulated"       # arduino | raspberry_pi | simulated
+    serial_port: "/dev/ttyUSB0"  # Arduino serial port
+    baud_rate: 115200
+    command_timeout_ms: 5000
+
+  # ── Tools ──────────────────────────────────────────────────
+  tools:
+    web_search_api: "tavily"
+    web_search_api_key: "${TAVILY_API_KEY}"
+    gemini_api_key: "${GEMINI_API_KEY}"
+
+  # ── Logging ────────────────────────────────────────────────
+  logging:
+    level: "INFO"                # DEBUG | INFO | WARNING | ERROR
+    file: "./logs/tars.log"
+    console: true
+    max_file_size_mb: 10
+    backup_count: 3
